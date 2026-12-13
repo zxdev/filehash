@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "filehash",
+    "eyebrow": "ZXDEV  ·  EMBEDDED SHA-256 HEADER",
+    "headline": [
+      "Files carrying their own",
+      "36-byte SHA-256 header."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Create and read files with an inline SHA-256 checksum header — available immediately on Open when reading and on Close when writing.",
+    "chips": [
+      { "label": "Pure Go", "accent": "cyan" },
+      { "label": "SHA-256 Header", "accent": "teal" },
+      { "label": "36-Byte Prefix", "accent": "blue" },
+      { "label": "MIT", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "BINARY LAYOUT",
+      "left": { "title": "PREFIX", "sub": "2 bytes" },
+      "center": { "title": "SHA-256", "sub1": "32B digest", "sub2": "+ 2B suffix" },
+      "right": { "title": "DATA", "sub": "payload" },
+      "status": "bytes 0..36 header · bytes 36..n data",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "File Layout", "url": "#file-layout", "accent": "cyan" },
+    { "label": "Sample Usage", "url": "#sample-usage", "accent": "blue" },
+    { "label": "License", "url": "LICENSE", "accent": "violet" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "36-BYTE HEADER  ·  INLINE DIGEST",
+      "title": "Self-Describing Checksum Files",
+      "accent": "cyan",
+      "url": "#file-layout",
+      "lines": "Embeds a 2-byte prefix, 32-byte SHA-256 digest, and 2-byte suffix directly ahead of the payload stream.",
+      "footer": "BYTES 0..2..34..36  ·  DATA..."
+    },
+    {
+      "eyebrow": "STREAMING API  ·  WRITER & READER",
+      "title": "Instant Digest on Open & Close",
+      "accent": "teal",
+      "url": "#sample-usage",
+      "lines": "Write via filehash.NewWriter (header sealed on Close) and read via filehash.NewReader (Hex digest ready on Open).",
+      "footer": "NEWWRITER()  ·  NEWREADER()"
+    }
+  ],
+  "blocks": {
+    "sec-layout": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "file-layout",
+      "index": "01",
+      "eyebrow": "HEADER + PAYLOAD FORMAT",
+      "title": "File Layout",
+      "meta": "36-BYTE CHECKSUM HEADER",
+      "accent": "cyan"
+    },
+    "filehash-layout": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "EMBEDDED SHA-256 HEADER & DATA LAYOUT",
+      "meta": "OFFSETS 0 · 2 · 34 · 36 .. N",
+      "caption": "FIG 1 — 36-BYTE FRAMED SHA-256 HEADER FOLLOWED DIRECTLY BY RAW FILE PAYLOAD BYTES",
+      "nodes": [
+        {
+          "title": "PREFIX",
+          "sub1": "offset 0..2",
+          "sub2": "2 bytes",
+          "accent": "cyan",
+          "arrow_label": "HDR"
+        },
+        {
+          "title": "SHA-256",
+          "sub1": "offset 2..34",
+          "sub2": "32-byte hash",
+          "accent": "blue",
+          "highlight": true,
+          "arrow_label": "END"
+        },
+        {
+          "title": "SUFFIX",
+          "sub1": "offset 34..36",
+          "sub2": "2 bytes",
+          "accent": "violet",
+          "arrow_label": "BODY"
+        },
+        {
+          "title": "DATA",
+          "sub1": "offset 36..n",
+          "sub2": "payload bytes",
+          "accent": "teal"
+        }
+      ],
+      "status": "header readable immediately on filehash.Open · written on filehash.Close",
+      "status_accent": "teal"
+    },
+    "sec-usage": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "sample-usage",
+      "index": "02",
+      "eyebrow": "READER & WRITER EXAMPLE",
+      "title": "Sample Usage",
+      "meta": "NEWWRITER · NEWREADER · HEX()",
+      "accent": "blue"
+    }
+  }
+}
